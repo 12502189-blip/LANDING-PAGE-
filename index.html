@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DK Store - Streetwear</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="layout-site">
+
+    <header>
+        <div class="logo">DK</div>
+        <nav>
+            <a onclick="showPage('home')">Home</a>
+            <a onclick="showCatalog('todos')">Produtos</a>
+            <a onclick="showPage('sobre')">Sobre Nós</a>
+            <a onclick="showPage('carrinho')">Carrinho (1)</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <section id="home" class="page active-page">
+            <div class="banner-principal">
+                <div class="banner-info">
+                    <h1>Estilos para todos os momentos</h1>
+                    <p>Roupas modernas, confortáveis e feitas para o seu dia a dia.</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">Categorias em Destaque</h2>
+            <div class="grid-categorias">
+                <div class="card-categoria" onclick="showCatalog('frio')">
+                    <div class="categoria-foto-wrapper">
+                        <img src="brasil frio preta.jpg" alt="Linha Frio" class="categoria-img">
+                    </div>
+                    <h3>Linha Frio</h3>
+                </div>
+                <div class="card-categoria" onclick="showCatalog('times')">
+                    <div class="categoria-foto-wrapper">
+                        <img src="time vermelha.jpg" alt="Times de Peito" class="categoria-img">
+                    </div>
+                    <h3>Times de Peito</h3>
+                </div>
+                <div class="card-categoria" onclick="showCatalog('tenis')">
+                    <div class="categoria-foto-wrapper">
+                        <img src="tenis 04 vermelho branco.jpg" alt="Calçados" class="categoria-img">
+                    </div>
+                    <h3>Calçados</h3>
+                </div>
+                <div class="card-categoria" onclick="showCatalog('calcas')">
+                    <div class="categoria-foto-wrapper">
+                        <img src="calça azul.png" alt="Calças Street" class="categoria-img">
+                    </div>
+                    <h3>Calças Street</h3>
+                </div>
+            </div>
+
+            <div class="banner promo-banner">
+                <div class="banner-info">
+                    <h1>Até 50% OFF</h1>
+                    <p>Em peças selecionadas da nova coleção.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="produtos" class="page">
+            <h2 class="section-title" id="catalogo-titulo">Nosso Catálogo</h2>
+            
+            <div class="filtros-abas">
+                <button class="btn-aba active-aba" onclick="filterCategory('todos')">Todos</button>
+                <button class="btn-aba" onclick="filterCategory('frio')">Linha Frio</button>
+                <button class="btn-aba" onclick="filterCategory('times')">Times de Peito</button>
+                <button class="btn-aba" onclick="filterCategory('tenis')">Tênis</button>
+                <button class="btn-aba" onclick="filterCategory('calcas')">Calças</button>
+            </div>
+
+            <div class="grid-produtos">
+                
+                <div class="card-produto" data-category="frio" onclick="showDetails('Corta Vento Brasil Black', 'R$ 299,90', 'brasil frio preta.jpg', 'Jaqueta corta-vento reforçada com capuz e isolamento térmico ideal para dias frios.')">
+                    <div class="produto-foto-wrapper">
+                        <img src="brasil frio preta.jpg" alt="Blusa de Frio Brasil" class="produto-img">
+                    </div>
+                    <h3>Corta Vento Brasil Black</h3>
+                    <p class="preco-card">R$ 299,90</p>
+                    <button class="btn">Ver Detalhes</button>
+                </div>
+                <div class="card-produto" data-category="frio" onclick="showDetails('Calça Moletom Cargo Fundo', 'R$ 219,90', 'fundo calça.jpg', 'Calça de moletom grosso ideal para compor conjunto de frio com caimento confortável.')">
+                    <div class="produto-foto-wrapper">
+                        <img src="fundo calça.jpg" alt="Calça Moletom Frio" class="produto-img">
+                    </div>
+                    <h3>Calça Moletom Cargo Heavy</h3>
+                    <p class="preco-card">R$ 219,90</p>
+                    <button class="btn">Ver Detalhes</button>
+                </div>
+
+                <div class="card-produto" data-category="times" onclick="showDetails('Camisa Classic Milan Bwin', 'R$ 289,90', 'time vermelha.jpg', 'Camisa retrô histórica de futebol com costura reforçada e tecido tecnológico.')">
+                    <div class="produto-foto-wrapper">
+                        <img src="time vermelha.jpg" alt="Camisa Retrô Milan" class="produto-img">
+                    </div>
+                    <h3>Camisa Classic Milan Bwin</h3>
+                    <p class="preco-card">R$ 289,90</p>
+                    <button class="btn">Ver Detalhes</button>
+                </div>
+                <div class="card-produto" data-category="times" onclick="showDetails('Camisa Seleção Amarela Retro', 'R$ 249,90', 'br.jpg', 'Modelo clássico de algodão pesado confortável para os dias de jogo.')">
+                    <div class="produto-foto-wrapper">
+                        <img src="br.jpg" alt="Camisa Retrô Brasil" class="produto-img">
+                    </div>
+                    <h3>Camisa Seleção Amarela</h3>
+                    <p class="preco-card">R$ 249,90</p>
+                    <button class="btn">Ver Detalhes</button>
+                </div>
+
+                <div class="card-produto" data-category="calcas" onclick="showDetails('Calça Jeans Cargo Wide', 'R$ 199,90', 'calça azul.png', 'Modelagem baggy ampla streetwear clássica com lavagem premium azul.')">
+                    <div class="produto-foto-wrapper">
+                        <img src="calça azul.png" alt="Calça Jeans Wide" class="produto-img">
+                    </div>
+                    <h3>Calça Jeans Wide Azul</h3>
+                    <p class="preco-card">R$ 199,90</p>
+                    <button class="btn">Ver Detalhes</button>
+                </div>
+                <div class="card-produto" data-category="calcas" onclick="showDetails('Calça Cargo Beg Preta', 'R$ 229,90', 'calca beg preta.jpg', 'Calça com bolsos utilitários laterais e ajuste de tornozelo regulável.')">
+                    <div class="produto-foto-wrapper">
+                        <img src="calca beg preta.jpg" alt="Calça Cargo Preta" class="produto-img">
+                    </div>
+                    <h3>Calça Cargo Street Beg</h3>
+                    <p class="preco-card">R$ 229,90</p>
+                    <button class="btn">Ver Detalhes</button>
+                </div>
+                <div class="card-produto" data-category="calcas" onclick="showDetails('Calça Denim Comfort Lisa', 'R$ 189,90', 'calça jens lisa.png', 'Jeans liso e macio com corte reto clássico para combinar em qualquer drop.')">
+                    <div class="produto-foto-wrapper">
+                        <img src="calça jens lisa.png" alt="Calça Jeans Lisa" class="produto-img">
+                    </div>
+                    <h3>Calça Denim Comfort Lisa</h3>
+                    <p class="preco-card">R$ 189,90</p>
+                    <button class="btn">Ver Detalhes</button>
+                </div>
+
+                <div class="card-produto" data-category="tenis" onclick="showDetails('Sneaker Retro AJ4 Fire Red', 'R$ 899,90', 'tenis 04 vermelho branco.jpg', 'Silhueta icônica das quadras para as ruas com acabamentos em couro legítimo.')">
+                    <div class="produto-foto-wrapper">
+                        <img src="tenis 04 vermelho branco.jpg" alt="Tênis AJ4 Vermelho" class="produto-img">
+                    </div>
+                    <h3>Sneaker Retro AJ4 Fire Red</h3>
+                    <p class="preco-card">R$ 899,90</p>
+                    <button class="btn">Ver Detalhes</button>
+                </div>
+                <div class="card-produto" data-category="tenis" onclick="showDetails('New Balance 530 White Navy', 'R$ 699,90', 'tenis new branco.jpg', 'Estética running dos anos 2000 super respirável e confortável.')">
+                    <div class="produto-foto-wrapper">
+                        <img src="tenis new branco.jpg" alt="New Balance 530" class="produto-img">
+                    </div>
+                    <h3>NB 530 White Navy</h3>
+                    <p class="preco-card">R$ 699,90</p>
+                    <button class="btn">Ver Detalhes</button>
+                </div>
+                <div class="card-produto" data-category="tenis" onclick="showDetails('Sneaker Retro AJ4 Military Black', 'R$ 849,90', 'tenis 04 branco.png', 'Visual minimalista em cores sóbrias neutras que combina com qualquer
